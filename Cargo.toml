@@ -1,10 +1,10 @@
 [package]
 name = "putz"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 description = "Putz – Frühjahrsputz für Windows: Updates, Downloads, Papierkorb, Temp, Komponentenbereinigung"
 authors = ["niramaze <https://github.com/niramaze>"]
-license = "CC-BY-4.0"
+license = "MIT"
 repository = "https://github.com/niramaze/putz"
 homepage = "https://niramaze.ch"
 

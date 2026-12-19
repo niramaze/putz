@@ -7,7 +7,7 @@ fn main() {
         res.set("ProductName", "Putz");
         res.set("FileDescription", "Putz – Frühjahrsputz für Windows");
         res.set("CompanyName", "niramaze");
-        res.set("LegalCopyright", "© 2026 niramaze · CC BY 4.0 · https://niramaze.ch");
+        res.set("LegalCopyright", "© 2026 niramaze · MIT License · https://github.com/niramaze · https://niramaze.ch");
         res.set("OriginalFilename", "putz.exe");
         res.compile().expect("Windows-Ressourcen konnten nicht eingebaut werden");
     }

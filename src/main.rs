@@ -5,7 +5,7 @@
 // Die .exe fordert beim Start einmal Administratorrechte an (Manifest), danach kommt keine
 // weitere Sicherheitsabfrage.
 //
-// Copyright © 2026 niramaze · Lizenz CC BY 4.0 · https://github.com/niramaze · https://niramaze.ch
+// Copyright © 2026 niramaze · Lizenz MIT · https://github.com/niramaze · https://niramaze.ch
 // Verwendete Bausteine: Rust (MIT/Apache-2.0), egui/eframe (MIT/Apache-2.0),
 // winget (Microsoft), DISM (Microsoft), Windows PowerShell (Microsoft).
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -21,7 +21,7 @@ mod updater;
 
 const APP: &str = "Putz";
 const VERSION: &str = env!("CARGO_PKG_VERSION");
-const COPYRIGHT: &str = "© 2026 niramaze · CC BY 4.0 · github.com/niramaze · niramaze.ch";
+const COPYRIGHT: &str = "© 2026 niramaze · MIT · github.com/niramaze · niramaze.ch";
 const CREDITS: &str = "Bausteine: Rust, egui/eframe, ureq, serde, serde_json, sha2, winresource (MIT/Apache-2.0); winget, DISM, PowerShell (Microsoft). Details: NOTICE.txt.";
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
