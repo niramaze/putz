@@ -1,0 +1,42 @@
+# Release-Workflow für Putz. Läuft NUR bei einem Versions-Tag (z. B. v1.0.2).
+# Stand: Build und Release ohne Signatur. Der SignPath-Schritt kommt nach der Freigabe dazu.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Tag gegen Cargo-Version prüfen
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          $tag = $env:TAG.TrimStart('v')
+          $cargo = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches.Groups[1].Value
+          if ($tag -ne $cargo) { throw "Tag $tag passt nicht zur Cargo-Version $cargo" }
+          "Version $cargo bestätigt"
+      - name: Build
+        run: cargo build --release --locked
+      - name: Datei und Prüfsumme erzeugen
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          $v = $env:TAG.TrimStart('v')
+          Copy-Item target/release/putz.exe "putz-$v.exe"
+          (Get-FileHash "putz-$v.exe" -Algorithm SHA256).Hash.ToLower() | Out-File "putz-$v.exe.sha256" -Encoding ascii
+      - name: Release anlegen
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            putz-*.exe
+            putz-*.exe.sha256
