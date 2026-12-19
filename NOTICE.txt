@@ -1,0 +1,26 @@
+Putz – Frühjahrsputz für Windows
+Version 1.0.0
+
+© 2026 niramaze
+Autor:        niramaze
+GitHub:       https://github.com/niramaze
+Webseite:     https://niramaze.ch
+
+Lizenz:       Creative Commons Namensnennung 4.0 International (CC BY 4.0)
+              https://creativecommons.org/licenses/by/4.0/
+
+Du darfst dieses Programm und seinen Quellcode nutzen, weitergeben und verändern,
+auch kommerziell, solange du die Namensnennung beibehältst:
+  - den Namen „niramaze“,
+  - den Hinweis auf die Lizenz CC BY 4.0,
+  - die Links auf https://github.com/niramaze und https://niramaze.ch.
+
+Forks und veränderte Fassungen müssen diese Angaben ebenfalls enthalten und
+angeben, was verändert wurde. Die Credits sind im Programm sichtbar (Fusszeile) und die
+Copyright-Angaben in der Versionsinfo der .exe hinterlegt; sie dürfen nicht entfernt werden.
+
+Verwendete Bausteine (eigene Lizenzen, jeweils beibehalten):
+  - Rust (MIT / Apache-2.0)
+  - egui / eframe (MIT / Apache-2.0)
+  - ureq, serde, serde_json, sha2, winresource (MIT / Apache-2.0)
+  - winget, DISM, Windows PowerShell (© Microsoft, Teil von Windows)

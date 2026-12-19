@@ -1,0 +1,23 @@
+[package]
+name = "putz"
+version = "1.0.0"
+edition = "2021"
+description = "Putz – Frühjahrsputz für Windows: Updates, Downloads, Papierkorb, Temp, Komponentenbereinigung"
+authors = ["niramaze <https://github.com/niramaze>"]
+license = "CC-BY-4.0"
+repository = "https://github.com/niramaze/putz"
+homepage = "https://niramaze.ch"
+
+[dependencies]
+eframe = "0.29"
+ureq = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+strip = true
+lto = true
